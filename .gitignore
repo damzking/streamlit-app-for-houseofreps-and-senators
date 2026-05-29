@@ -7,4 +7,3 @@ __pycache__/
 venv/
 tmp_*.py
 test_decode_images.py
-streamlit_house_senate_tutorial.ipynb
