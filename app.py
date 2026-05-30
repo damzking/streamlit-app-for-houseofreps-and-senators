@@ -6,6 +6,9 @@ import io
 import re
 import html
 
+def parse_bill_date(series):
+    return pd.to_datetime(series, errors='coerce', format='mixed', dayfirst=False)
+
 @st.cache_data
 def load_house_data(file_mtime=None):
     path = Path('house_of_reps_master_final.xlsx')
@@ -65,8 +68,8 @@ def load_house_bills_data():
         if col not in df.columns:
             df[col] = ''
         df[col] = df[col].fillna('').astype(str)
-    df['first_reading_date'] = pd.to_datetime(df['date_first_reading'], errors='coerce', dayfirst=True)
-    df['second_reading_date'] = pd.to_datetime(df['date_second_reading'], errors='coerce', dayfirst=True)
+    df['first_reading_date'] = parse_bill_date(df['date_first_reading'])
+    df['second_reading_date'] = parse_bill_date(df['date_second_reading'])
     df['third_reading_status'] = df['timeline_history'].apply(extract_third_reading_status)
     df['passed_third_reading'] = df['third_reading_status'].apply(has_passed_third_reading)
     df['sponsor_key'] = df['primary_sponsor_name'].apply(normalize_house_sponsor_name)
@@ -133,8 +136,8 @@ def load_senate_bills_data():
         if col not in df.columns:
             df[col] = ''
         df[col] = df[col].fillna('').astype(str)
-    df['first_reading_date'] = pd.to_datetime(df['date_first_reading'], errors='coerce', dayfirst=True)
-    df['second_reading_date'] = pd.to_datetime(df['date_second_reading'], errors='coerce', dayfirst=True)
+    df['first_reading_date'] = parse_bill_date(df['date_first_reading'])
+    df['second_reading_date'] = parse_bill_date(df['date_second_reading'])
     df['third_reading_status'] = df['timeline_history'].apply(extract_third_reading_status)
     df['passed_third_reading'] = df['third_reading_status'].apply(has_passed_third_reading)
     df['sponsor_key'] = df['primary_sponsor_name'].apply(normalize_senate_sponsor_name)
