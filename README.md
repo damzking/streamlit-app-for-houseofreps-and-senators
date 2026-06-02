@@ -5,7 +5,7 @@ Streamlit dashboard for browsing 10th Assembly Senate and House of Representativ
 ## Run Locally
 
 ```powershell
-streamlit run app.py
+python -m streamlit run app.py
 ```
 
 Then open:
@@ -16,10 +16,35 @@ http://localhost:8501
 
 ## Deployment Notes
 
-This is a Streamlit/Python app, so Render is the simplest deployment target.
+This is a Streamlit/Python app. Render is the recommended deployment target for stakeholder demos and public sharing.
 
-Suggested Render start command:
+### Render
 
-```bash
-streamlit run app.py --server.port $PORT --server.address 0.0.0.0
+The repository includes `render.yaml`, so Render can deploy it as a Blueprint.
+
+Manual Render settings:
+
+```text
+Service type: Web Service
+Build command: pip install -r requirements.txt
+Start command: python -m streamlit run app.py --server.address 0.0.0.0 --server.port $PORT
+Python version: 3.12.5
 ```
+
+### Railway
+
+The repository includes a `Procfile` for Railway-compatible deployment:
+
+```text
+web: python -m streamlit run app.py --server.address 0.0.0.0 --server.port $PORT
+```
+
+### Required Files
+
+Keep these data files in the repository root because `app.py` loads them with relative paths:
+
+- `house_of_reps_master_final.xlsx`
+- `cleaned_house_bills_final.xlsx`
+- `senators_full_joined(in) (1).csv`
+- `cleaned_hreps_bills_final.xlsx`
+- `plac_10th_assembly_bills_sponsors.csv`
